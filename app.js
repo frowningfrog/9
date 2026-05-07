@@ -3,6 +3,7 @@ import express from "express";
 const app = express();
 
 app.use(express.static("public"));
+
 app.get("/api/data", (req, res) => {
   res.send("Hello from api");
 });
@@ -16,6 +17,11 @@ app.get("/api/key", (req, res) => {
   const apiUser = process.env.API_USER;
 
   res.send(`api user: ${apiUser}, api key: ${apiKey}`);
+});
+
+app.post("/api/user", express.urlencoded({ extended: true }), (req, res) => {
+  const { username, email } = req.body;
+  res.send(`User added: ${username} ${email}`);
 });
 
 app.get("/currenttime", (req, res) => {
